@@ -1,0 +1,25 @@
+# Global ownership
+* @tech-lead
+
+# Infrastructure and DevOps
+/infra/ @tech-lead @devops-team
+/docker-compose.yml @tech-lead @devops-team
+/Dockerfile* @tech-lead @devops-team
+/.github/ @tech-lead @devops-team
+
+# Backend API
+/backend/ @tech-lead @backend-team
+/api/ @tech-lead @backend-team
+
+# Data Pipeline and AI
+/workflows/ @tech-lead @data-team
+/connectors/ @tech-lead @data-team
+/rag/ @tech-lead @data-team
+
+# Frontend UI
+/ui/ @tech-lead @frontend-team
+/frontend/ @tech-lead @frontend-team
+
+# Documentation
+/docs/ @tech-lead
+README.md @tech-lead

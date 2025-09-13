@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15
+    container_name: simple-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: eaa_db
+      POSTGRES_USER: eaa_user
+      POSTGRES_PASSWORD: eaa_password_123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: simple-redis
+    restart: unless-stopped
+    command: redis-server --requirepass redis_password_123
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: ./simple-backend
+      dockerfile: Dockerfile
+    container_name: simple-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://eaa_user:eaa_password_123@postgres:5432/eaa_db
+      REDIS_URL: redis://:redis_password_123@redis:6379/0
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./simple-backend:/app
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./simple-frontend
+      dockerfile: Dockerfile
+    container_name: simple-frontend
+    restart: unless-stopped
+    environment:
+      REACT_APP_API_URL: http://localhost:8000
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    volumes:
+      - ./simple-frontend:/app
+
+volumes:
+  postgres_data:
+  redis_data:
